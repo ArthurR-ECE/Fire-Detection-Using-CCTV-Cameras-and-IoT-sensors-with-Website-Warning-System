@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+body {
+  background-color: #4b8454;
+}
+.container {
+  position: relative;
+  background-image: url('./waveContainer.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5rem;
+  padding-bottom: 15rem;
+}
+
+.button-container {
+  margin: auto;
+  width: 100%;
+  margin-top: 5rem;
+}
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+h1,
+h2,
+h3,
+p {
+  font-family: "Bebas Neue", sans-serif;
+}
+
+.mr-10 {
+  margin-left: 6rem;
+  margin-right: 12rem;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.items-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.space-evenly {
+  justify-content: space-evenly;
+}
+
+#alertBox {
+  flex: 1;
+  flex-direction: column;
+  border: solid 0.5rem black;
+  width: 14rem;
+  height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+.currentAlert, .currentAlert1, .currentAlert2, .currentAlert3 {
+  font-size: 30px;
+  color: black;
+}
+
+
+#historyBox {
+  margin-left: 10px;
+}
+
+.button-container {
+  width: 5rem;
+}
+
+#startButton {
+  background-color: #4B8454;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+#startButton:hover {
+  background-color: white;
+  color: #4B8454;
+}
+
+.loading-screen {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-logo {
+  width: 100px;
+  height: 100px;
+}
+
+.loading {
+  width: 200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.spinner {
+  animation: rotate 1.4s linear infinite;
+  -webkit-animation: rotate 1.4s linear infinite;
+  -moz-animation: rotate 1.4s linear infinite;
+  width:174px;
+  height:174px;
+  position: relative;
+}
+
+.spinner-dot {
+  width:274px;
+  height:274px;
+  position: relative;
+  top: 0;
+}
+
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes rotate {
+  to {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@-moz-keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.path {
+  stroke-dasharray: 170;
+  stroke-dashoffset: 20;
+}
+
+.mb-5{
+  margin-bottom: 2.5rem;
+}

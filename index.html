@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="index.css" />
+  </head>
+  <body>
+    <!-- ========== Loading Start ========== -->
+
+    <div class="loading-screen">
+      <svg class="spinner" width="174px" height="174px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+        <circle class="path" fill="transparent" stroke-width="2" cx="33" cy="33" r="30" stroke="url(#gradient)"/>
+          <linearGradient id="gradient">
+            <stop offset="50%" stop-color="#42d179" stop-opacity="1"/>
+            <stop offset="65%" stop-color="#42d179" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#42d179" stop-opacity="0"/>
+          </linearGradient>
+       </circle>
+        <svg class="spinner-dot dot" width="5px" height="5px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" x="37" y="1.5">
+          <circle class="path" fill="#42d179" cx="33" cy="33" r="30"/>
+         </circle>
+       </svg> 
+     </svg> 
+    </div>
+
+    <!-- ========== Loading End ========== -->
+
+    <div class="container">
+      <h1 class="header-font">G16 Active Fire Monitoring System</h1>
+      <div class="flex-col">
+        <div class="flex-row space-evenly">
+          <div class="items-center">
+            <h2>Sensors</h2>
+            <div class="alert-container flex-col">
+              <div class="flex-row">
+                <h3 class="mr-10">Location</h3>
+                <h3>Status</h3>
+              </div>
+              <div class="flex-row mb-5">
+                <div id="alertBox">
+                  <p class="currentAlertLocation"></p>
+                </div>
+                <div id="alertBox">
+                  <p class="currentAlert">System Down</p>
+                </div>
+              </div>
+              <div class="flex-row mb-5">
+                <div id="alertBox">
+                  <p id="currentAlertLocation"></p>
+                </div>
+                <div id="alertBox">
+                  <p class="currentAlert1">System Down</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="items-center">
+            <h2>Cameras</h2>
+            <div class="alert-container flex-col">
+              <div class="flex-row">
+                <h3 class="mr-10">Location</h3>
+                <h3>Status</h3>
+              </div>
+              <div class="flex-row mb-5">
+                <div id="alertBox">
+                  <p class="currentAlertLocation"></p>
+                </div>
+                <div id="alertBox">
+                  <p class="currentAlert2">System Down</p> <!-- Same Row Camera (Make class currentAlert if need to change)-->
+                </div>
+              </div>
+              <div class="flex-row">
+                <div id="alertBox">
+                  <p class="currentAlertLocation"></p>
+                </div>
+                <div id="alertBox">
+                  <p class="currentAlert3">System Down</p>
+                </div>
+              </div>
+            </div>
+            <div id="alertBox ">
+              <p id="currentAlert0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="button-container">
+        <button id="startButton">Start</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        let ws;
+        let isRunning = false;
+
+        function showAlert(alert) {
+          var alertElements = document.getElementsByClassName("currentAlert");
+          for (var i = 0; i < alertElements.length; i++) {
+            if (alert === "Fire Detected!") {
+              alertElements[i].innerText = "Fire Detected!";
+              alertElements[i].style.color = "red";
+            } else if (alert === "No Fire Detected") {
+              alertElements[i].innerText = "No Fire Detected";
+              alertElements[i].style.color = "green";
+            } else {
+              alertElements[i].innerText = "System Down";
+              alertElements[i].style.color = "black";
+            }
+          }
+        }
+
+        function init() {
+          if (ws) {
+            ws.onerror = ws.onopen = ws.onclose = null;
+            ws.close();
+          }
+
+          if (!isRunning) {
+            ws = new WebSocket("ws://localhost:8080");
+            ws.onmessage = function (event) {
+              let data = JSON.parse(event.data);
+              showAlert(data.value);
+            };
+            document.getElementById("startButton").innerText = "Stop";
+            isRunning = true;
+          } else {
+            showAlert("System Down");
+            document.getElementById("startButton").innerText = "Start";
+            isRunning = false;
+          }
+        }
+
+        document
+          .getElementById("startButton")
+          .addEventListener("click", function () {
+            init();
+          });
+      })();
+
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.querySelector(".loading-screen").style.display = "none";
+        }, 2500);
+      });
+    </script>
+  </body>
+</html>
